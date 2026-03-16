@@ -1,12 +1,16 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="resources/assets/GoRabbitLogo.png" width="96" alt="GoRabbit Logo" />
+<img src="resources/assets/GoRabbitLogo.png" width="96" alt="CallRabbit Logo" />
 
-# GoRabbit
+# CallRabbit
 
-**v1.2.6 · 本地优先的 AI Agent 工作台**
+**v1.2.6 本地优先的 AI Agent 工作台**
 
 _智能数字大脑，触手可及的流动感。独立思考、环境自适应、无缝融入你的工作流。_
+
+CallRabbit 原名 GoRabbit。CallRabbit 是开源的、基于 GoRabbit 的简化版，面向想了解 agent 产品、定制本地化应用的伙伴学习使用，同时集成 OPC、COPAW 及最新 AI 生态。我们会持续迭代，也欢迎大家一起来提建议，完善我们的产品和生态。
+
+[使用文档](https://gorabbit.han391904.workers.dev/GoRabbit%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
 
 [![Version](https://img.shields.io/badge/version-v1.2.6-111827?style=flat-square)](.)
 [![Electron](https://img.shields.io/badge/Electron-33-47848f?style=flat-square&logo=electron)](.)
@@ -21,7 +25,7 @@ _智能数字大脑，触手可及的流动感。独立思考、环境自适应�
 
 ## 产品定位
 
-GoRabbit 是一款本地优先的 AI Agent 桌面应用。当前版本已经不再只是“聊天 + 角色 + 记忆”的轻量客户端，而是围绕 **Chat、Skill、Agent、Workflow、Knowledge、Integration、MCP** 形成的一套完整 AI 工作台。
+CallRabbit 是一款本地优先的 AI Agent 桌面应用。当前版本已经不再只是“聊天 + 角色 + 记忆”的轻量客户端，而是围绕 **Chat、Skill、Agent、Workflow、Knowledge、Integration、MCP** 形成的一套完整 AI 工作台。
 
 它既可以是一个多模型桌面对话入口，也可以是一个可安装技能、创建智能体、编排工作流、接入外部消息通道、管理知识与记忆的本地 Agent 平台。
 
@@ -51,7 +55,7 @@ GoRabbit 是一款本地优先的 AI Agent 桌面应用。当前版本已经不�
 | Skills / Agent | Skills Hub、`SKILL.md` 导入、Agent Studio、Agent Hub、角色切换 |
 | Workflow / 调度 | 可视化节点编排、执行轨迹、调度中心、计划查询、定时任务 |
 | Knowledge / Memory | 多层记忆、知识库训练、向量检索、`knowledge_search` 注入执行链路 |
-| Integration / MCP | 钉钉、飞书、企微、Telegram、Slack、Discord、MCP Server 接入 |
+| Integration / MCP | 钉钉、飞书、企业微信、Telegram、Slack、Discord、MCP Server 接入 |
 | 安全 / 设置 | 工具审批、自主操作、设置向导、自学习、托盘、主题、存储根目录 |
 
 ### 常用内置工具能力
@@ -71,8 +75,8 @@ GoRabbit 是一款本地优先的 AI Agent 桌面应用。当前版本已经不�
 ### 当前内置资源
 
 - `resources/skills/` 内置技能目录：8 个
-- 推荐技能包：13 个
-- `resources/agents/` 内置 Agent 目录：5 个
+- 推荐技能包：3 个
+- `resources/agents/` 内置 Agent 目录：8 个
 - 推荐 Agent 包：8 个
 - 示例工作流：3 个
 
@@ -84,6 +88,8 @@ GoRabbit 是一款本地优先的 AI Agent 桌面应用。当前版本已经不�
 - **Chat 与自动化是打通的**：对话里可直接 `@Agent`、看工具调用卡片、审批状态和规划步骤，再把稳定流程沉淀成工作流或调度任务。
 - **本地优先但不封闭**：既能接主流模型供应商，也能接本地 Ollama、外部消息通道、MCP 和知识库。
 - **适合做产品化原型**：比“只跑一个 Agent”更进一步，适合快速验证界面、协作链路、审批与交付体验。
+
+如果你主要使用 **Ollama 本地模型**、本地知识库和本地技能，CallRabbit 可以在离线或弱联网环境下工作。
 
 ---
 
@@ -97,8 +103,6 @@ GoRabbit 是一款本地优先的 AI Agent 桌面应用。当前版本已经不�
 | 内存 | 至少 4 GB，复杂多 Agent / 工作流任务建议 8 GB+ |
 | 磁盘 | 至少 1 GB 可用空间 |
 | 网络 | 使用云端模型、在线 Skills/Agent Hub、Webhook/MCP 时需要网络 |
-
-如果你主要使用 **Ollama 本地模型**、本地知识库和本地技能，GoRabbit 可以在离线或弱联网环境下工作。
 
 ---
 
@@ -151,14 +155,14 @@ pnpm package:linux
 
 ```text
 src/
-├── main/       Electron main 进程
-├── preload/    Electron preload
-└── renderer/   Vue 前端界面
+├─ main/       Electron main 进程
+├─ preload/    Electron preload
+└─ renderer/   Vue 前端界面
 
 resources/
-├── agents/     内置 Agent 资源
-├── skills/     内置 Skill 资源
-└── templates/  角色与提示模板
+├─ agents/     内置 Agent 资源
+├─ skills/     内置 Skill 资源
+└─ templates/  角色与提示模板
 ```
 
 ---
@@ -178,5 +182,4 @@ resources/
 
 ## 开源协议
 
-GoRabbit 基于 **MIT** 协议开源。
-
+CallRabbit 基于 **MIT** 协议开源。
