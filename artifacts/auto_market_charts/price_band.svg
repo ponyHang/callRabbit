@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
+  <text x="120" y="72" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="34" fill="#0F172A" font-weight="700" text-anchor="start">中国新能源车价格带结构（2025E）</text>
+<text x="120" y="106" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="400" text-anchor="start">单位：份额 %｜主战场集中在 10-30 万元区间</text>
+<rect x="990" y="74" width="210" height="84" rx="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" opacity="1"/>
+<text x="1095" y="110" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#2563EB" font-weight="700" text-anchor="middle">10-30万合计 78%</text>
+<text x="1095" y="140" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="middle">性价比与智能化配置最敏感</text>
+<text x="130" y="204" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">10万以下</text>
+<rect x="220" y="170" width="820" height="56" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="220" y="170" width="328.0" height="56" rx="18" fill="#94A3B8" stroke="none" stroke-width="1" opacity="1"/>
+<text x="568.0" y="208" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">12%</text>
+<text x="130" y="324" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">10-15万</text>
+<rect x="220" y="290" width="820" height="56" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="220" y="290" width="710.6666666666666" height="56" rx="18" fill="#60A5FA" stroke="none" stroke-width="1" opacity="1"/>
+<text x="950.6666666666666" y="328" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">26%</text>
+<text x="130" y="444" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">15-20万</text>
+<rect x="220" y="410" width="820" height="56" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="220" y="410" width="656.0" height="56" rx="18" fill="#0EA5E9" stroke="none" stroke-width="1" opacity="1"/>
+<text x="896.0" y="448" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">24%</text>
+<text x="130" y="564" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">20-30万</text>
+<rect x="220" y="530" width="820" height="56" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="220" y="530" width="765.3333333333334" height="56" rx="18" fill="#2563EB" stroke="none" stroke-width="1" opacity="1"/>
+<text x="1005.3333333333334" y="568" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">28%</text>
+<text x="130" y="684" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">30万以上</text>
+<rect x="220" y="650" width="820" height="56" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="220" y="650" width="273.3333333333333" height="56" rx="18" fill="#7C3AED" stroke="none" stroke-width="1" opacity="1"/>
+<text x="513.3333333333333" y="688" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">10%</text>
+</svg>

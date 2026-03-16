@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <rect width="900" height="620" rx="28" fill="#F8FAFC"/>
+  <text x="56" y="62" font-size="30" font-family="Arial, Microsoft YaHei" fill="#0F172A" font-weight="700">买单顺序矩阵：谁最可能率先采购教育 Agent</text>
+  <text x="56" y="98" font-size="16" font-family="Arial, Microsoft YaHei" fill="#64748B">说明：为分析框架图，不是外部统计；横轴=预算清晰度，纵轴=部署复杂度</text>
+  <line x1="170" y1="490" x2="780" y2="490" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="170" y1="150" x2="170" y2="490" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="475" y1="150" x2="475" y2="490" stroke="#CBD5E1" stroke-dasharray="8 8" stroke-width="2"/>
+  <line x1="170" y1="320" x2="780" y2="320" stroke="#CBD5E1" stroke-dasharray="8 8" stroke-width="2"/>
+  <text x="775" y="528" font-size="18" font-family="Arial, Microsoft YaHei" fill="#334155" text-anchor="end">预算更清晰 →</text>
+  <text x="102" y="162" font-size="18" font-family="Arial, Microsoft YaHei" fill="#334155" transform="rotate(-90 102 162)">部署更复杂 →</text>
+  <g font-family="Arial, Microsoft YaHei" font-size="16" fill="#64748B">
+    <text x="188" y="312">低复杂</text>
+    <text x="188" y="182">高复杂</text>
+    <text x="188" y="516">低预算清晰</text>
+    <text x="660" y="516">高预算清晰</text>
+  </g>
+  <g>
+    <circle cx="300" cy="260" r="56" fill="#DBEAFE" stroke="#2563EB" stroke-width="3"/>
+    <text x="300" y="252" text-anchor="middle" font-size="20" font-family="Arial, Microsoft YaHei" fill="#1D4ED8" font-weight="700">学生 Agent</text>
+    <text x="300" y="278" text-anchor="middle" font-size="14" font-family="Arial, Microsoft YaHei" fill="#1E3A8A">高频，但续费看效果</text>
+
+    <circle cx="590" cy="270" r="62" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+    <text x="590" y="262" text-anchor="middle" font-size="20" font-family="Arial, Microsoft YaHei" fill="#166534" font-weight="700">教师 Agent</text>
+    <text x="590" y="288" text-anchor="middle" font-size="14" font-family="Arial, Microsoft YaHei" fill="#166534">ROI 明确，最易切入</text>
+
+    <circle cx="640" cy="395" r="66" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+    <text x="640" y="387" text-anchor="middle" font-size="20" font-family="Arial, Microsoft YaHei" fill="#92400E" font-weight="700">校务/学校 Agent</text>
+    <text x="640" y="413" text-anchor="middle" font-size="14" font-family="Arial, Microsoft YaHei" fill="#92400E">合同大，但采购周期长</text>
+
+    <circle cx="360" cy="400" r="52" fill="#EDE9FE" stroke="#7C3AED" stroke-width="3"/>
+    <text x="360" y="392" text-anchor="middle" font-size="20" font-family="Arial, Microsoft YaHei" fill="#6D28D9" font-weight="700">平台 Agent</text>
+    <text x="360" y="418" text-anchor="middle" font-size="14" font-family="Arial, Microsoft YaHei" fill="#5B21B6">偏上游，周期更长</text>
+  </g>
+  <rect x="56" y="548" width="788" height="42" rx="13" fill="#E2E8F0"/>
+  <text x="72" y="575" font-size="17" font-family="Arial, Microsoft YaHei" fill="#334155" font-weight="700">建议顺序：教师提效 → 校务服务 → 学生高频陪练 → 平台化安全与评测能力。</text>
+</svg>

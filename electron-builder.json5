@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.gorabbit.app",
+  "productName": "GoRabbit",
+  "asar": true,
+  "compression": "maximum",
+  "directories": {
+    "buildResources": "build",
+    "output": "dist"
+  },
+  "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+  "electronLanguages": ["zh-CN", "zh-TW", "en-US"],
+  "generateUpdatesFilesForAllChannels": false,
+  "files": [
+    "out/**/*",
+    "resources/agents/**/*",
+    "resources/skills/**/*",
+    "resources/templates/**/*",
+    "!out/**/*.map",
+    "!out/**/*.d.ts",
+    "!**/node_modules/better-sqlite3/deps/**",
+    "!**/node_modules/better-sqlite3/src/**",
+    "!**/node_modules/better-sqlite3/binding.gyp",
+    "!**/node_modules/jszip/dist/**",
+    "!**/node_modules/jszip/vendor/**",
+    "!**/node_modules/jszip/.codeclimate.yml",
+    "!**/node_modules/jszip/.editorconfig",
+    "!**/node_modules/jszip/.eslintrc.js",
+    "!**/node_modules/jszip/.jekyll-metadata",
+    "!**/node_modules/jszip/CHANGES.md",
+    "!**/node_modules/jszip/README.markdown",
+    "!**/node_modules/jszip/sponsors.md",
+    "!**/node_modules/jszip/graph.svg",
+    "!**/node_modules/jszip/tsconfig.json"
+  ],
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] }
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "differentialPackage": false,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico",
+    "installerHeader": "build/installerHeader.bmp",
+    "installerSidebar": "build/installerSidebar.bmp",
+    "uninstallerSidebar": "build/installerSidebar.bmp"
+  },
+  "mac": {
+    "target": ["dmg"],
+    "icon": "build/icon.png"
+  },
+  "linux": {
+    "target": ["AppImage"],
+    "icon": "build/icon.png"
+  }
+}

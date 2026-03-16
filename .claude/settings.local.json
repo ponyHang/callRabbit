@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs grep:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx electron-vite:*)",
+      "Bash(grep:*)",
+      "Bash(wc:*)",
+      "Bash(npx vue-tsc:*)",
+      "Bash(pnpm dev:*)",
+      "Bash(done)",
+      "Bash(xxd:*)",
+      "Bash(node:*)",
+      "Bash(pnpm add:*)",
+      "Bash(npm run:*)",
+      "Bash(rm:*)"
+    ]
+  }
+}

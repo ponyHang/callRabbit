@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFF"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <linearGradient id="bar1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="28" fill="url(#bg)"/>
+  <text x="56" y="62" font-size="30" font-family="Arial, Microsoft YaHei" fill="#0F172A" font-weight="700">教育 Agent 的需求基础：学习危机 + 代表性失衡</text>
+  <text x="56" y="98" font-size="16" font-family="Arial, Microsoft YaHei" fill="#64748B">单位：%，数值来自 World Bank 2025–2026 公开材料</text>
+  <line x1="160" y1="520" x2="820" y2="520" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="160" y1="160" x2="160" y2="520" stroke="#CBD5E1" stroke-width="2"/>
+  <g font-family="Arial, Microsoft YaHei" font-size="14" fill="#64748B">
+    <text x="150" y="525" text-anchor="end">0</text>
+    <text x="282" y="525" text-anchor="middle">20</text>
+    <text x="414" y="525" text-anchor="middle">40</text>
+    <text x="546" y="525" text-anchor="middle">60</text>
+    <text x="678" y="525" text-anchor="middle">80</text>
+    <text x="810" y="525" text-anchor="middle">100</text>
+  </g>
+  <g font-family="Arial, Microsoft YaHei" font-size="18" fill="#334155">
+    <text x="56" y="200">LMIC 10岁前无法读懂简单文本</text>
+    <text x="56" y="280">撒哈拉以南非洲学习贫困率</text>
+    <text x="56" y="360">2050年非洲儿童占全球比重</text>
+    <text x="56" y="440">AI训练数据来自非洲+南美</text>
+  </g>
+  <rect x="160" y="176" width="462" height="34" rx="17" fill="url(#bar1)"/>
+  <rect x="160" y="256" width="568" height="34" rx="17" fill="url(#bar1)"/>
+  <rect x="160" y="336" width="218" height="34" rx="17" fill="url(#bar1)"/>
+  <rect x="160" y="416" width="2" height="34" rx="1" fill="url(#bar1)"/>
+  <g font-family="Arial, Microsoft YaHei" font-size="22" font-weight="700" fill="#0F172A">
+    <text x="638" y="200">70%</text>
+    <text x="744" y="280">86%</text>
+    <text x="394" y="360">33%</text>
+    <text x="180" y="440">0.2%</text>
+  </g>
+  <rect x="56" y="548" width="788" height="44" rx="14" fill="#E0E7FF"/>
+  <text x="74" y="576" font-size="18" font-family="Arial, Microsoft YaHei" fill="#3730A3" font-weight="700">图示含义：需求很大，但主流 AI 训练数据与本地教育场景严重错配，本地化教育 Agent 存在结构性机会。</text>
+</svg>

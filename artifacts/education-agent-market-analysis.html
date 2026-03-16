@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教育 Agent 市场分析报告</title>
+  <style>
+    :root {
+      --body-bg: #eef2ff;
+      --topbar-bg: rgba(255, 255, 255, 0.9);
+      --slide-bg: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      --accent: #2563eb;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(37, 99, 235, 0.12);
+      --slide-width: 1366px;
+      --slide-height: 768px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      backdrop-filter: blur(16px);
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .topbar-title strong { font-size: 15px; }
+    .topbar-title span, .deck-author { color: var(--text-muted); font-size: 12px; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toolbar button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .deck {
+      padding: 28px 16px 64px;
+    }
+    .deck-header {
+      max-width: var(--slide-width);
+      margin: 0 auto 16px;
+      padding: 0 4px;
+      color: var(--text-muted);
+    }
+    .deck-subtitle { margin-top: 4px; }
+    .slide {
+      display: none;
+      width: min(var(--slide-width), calc(100vw - 32px));
+      min-height: calc(min(var(--slide-width), calc(100vw - 32px)) * (var(--slide-height) / var(--slide-width)));
+      margin: 0 auto;
+      padding: 52px 58px;
+      border-radius: 28px;
+      background: var(--slide-bg);
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide.active { display: block; }
+    .slide-meta {
+      margin-bottom: 22px;
+    }
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .slide-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      min-height: calc(100% - 54px);
+    }
+    .slide-content.with-media {
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    }
+    .slide-copy h1 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 3vw, 44px);
+      line-height: 1.1;
+    }
+    .slide-copy p {
+      margin: 0 0 14px;
+      font-size: clamp(17px, 1.5vw, 24px);
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .slide-copy ul {
+      margin: 18px 0 0;
+      padding-left: 24px;
+      display: grid;
+      gap: 12px;
+      font-size: clamp(18px, 1.55vw, 25px);
+      line-height: 1.65;
+    }
+    .slide-copy li::marker { color: var(--accent); }
+    .slide-copy footer {
+      margin-top: 22px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .slide-media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid var(--border);
+    }
+    .slide-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-notes {
+      position: absolute;
+      left: 58px;
+      right: 58px;
+      bottom: 26px;
+      color: var(--text-muted);
+      font-size: 12px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      opacity: 0.9;
+    }
+    .bottom-bar {
+      max-width: var(--slide-width);
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 0 4px;
+    }
+    .progress {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 160ms ease;
+    }
+    @media (max-width: 960px) {
+      .slide {
+        padding: 36px 28px;
+        border-radius: 20px;
+      }
+      .slide-content.with-media {
+        grid-template-columns: 1fr;
+      }
+      .slide-notes {
+        position: static;
+        margin-top: 18px;
+      }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .bottom-bar { display: none !important; }
+      .deck { padding: 0; }
+      .deck-header { display: none; }
+      .slide {
+        display: block !important;
+        width: 100%;
+        min-height: auto;
+        height: 100vh;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+    }
+    body[data-export-mode="pptx"] {
+      background: transparent;
+      overflow: hidden;
+    }
+    body[data-export-mode="pptx"] .topbar,
+    body[data-export-mode="pptx"] .deck-header,
+    body[data-export-mode="pptx"] .bottom-bar,
+    body[data-export-mode="pptx"] .slide-notes {
+      display: none !important;
+    }
+    body[data-export-mode="pptx"] .deck {
+      padding: 0;
+    }
+    body[data-export-mode="pptx"] .slide {
+      display: none !important;
+    }
+    body[data-export-mode="pptx"] .slide.active {
+      display: block !important;
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <strong>教育 Agent 市场分析报告</strong>
+      <div class="deck-subtitle">5页市场分析｜面向学生、教师、学校与平台生态</div>
+      <div class="deck-author">GoRabbit</div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="secondary" id="prevBtn">上一页</button>
+      <button type="button" class="secondary" id="nextBtn">下一页</button>
+      <button type="button" id="fullscreenBtn">全屏演示</button>
+    </div>
+  </header>
+  <main class="deck">
+    <div class="deck-header">键盘支持：← →、PageUp / PageDown、Home / End、F 全屏</div>
+    
+      <section class="slide active" data-index="0">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 1</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>教育 Agent 市场分析报告</h1>
+            <p>结论：教育 Agent 市场正处于导入期，产品形态从“AI问答助手”升级为“可执行学习/教学工作流”。短期最强付费场景集中在教师提效、校方服务与高频学习陪伴；中期壁垒来自课程对齐、安全合规与真实学习效果。</p>
+            <ul><li>核心对象：学生 Agent、教师 Agent、校务 Agent、平台型 Agent</li><li>需求牵引：个性化学习、教师减负、数据闭环、教育公平</li><li>投资判断：先看场景闭环，再看模型能力；B2B/B2G 通常早于纯 B2C 放量</li></ul>
+            <footer>来源：UNESCO、World Bank、Khan Academy，2023–2026</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：核心参考：
+1) UNESCO《Guidance for generative AI in education and research》：强调人本、隐私保护、年龄限制与监管滞后。
+2) World Bank 数字教育与 AI in education 系列页面：强调教育技术对教师与学生支持价值，以及 AI 项目成效。
+3) Khan Academy/Khanmigo：展示教育 Agent 从问答到导师/助教形态的产品化方向。</aside>
+      </section>
+
+      <section class="slide" data-index="1">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 2</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>市场驱动：为什么教育 Agent 现在开始成型？</h1>
+            <p>供给端由大模型、多模态和工作流编排推动；需求端由学习效果、教师人效、监管与普惠压力共同拉动。教育 Agent 不再只是“聊天”，而是在课堂、课后和校务流程中承担具体任务。</p>
+            <ul><li>学习危机长期存在：LMIC 儿童基础阅读能力不足，低成本个性化辅导需求持续上升</li><li>教师端是高频刚需：备课、出题、批改反馈、行政事务都适合 Agent 介入</li><li>大厂与教育机构正在加速教育化：Khanmigo、Guided Learning、Study Mode 等不断出现</li><li>政策开始设置护栏：隐私保护、年龄适配、人类监督成为落地前提</li></ul>
+            <footer>驱动因素：学习危机 × 教师减负 × 模型成熟 × 合规治理</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：可支撑数据：
+- World Bank：到2050年，全球约三分之一儿童将生活在非洲；LMIC 学习危机持续存在。
+- UNESCO：生成式 AI 发布速度快于监管适配速度，数据隐私与年龄适配是教育落地核心议题。
+- Khan Academy：AI 作为 tutor 和 teaching assistant 的产品路径已被验证具有强吸引力。</aside>
+      </section>
+
+      <section class="slide" data-index="2">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 3</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>场景与市场结构：谁在为教育 Agent 付费？</h1>
+            <p>教育 Agent 的市场并非单一赛道，而是沿“学生—教师—学校—平台”四层展开。谁能证明 ROI、谁更接近付费者，谁就更容易先形成规模。</p>
+            <ul><li>学生侧：答疑、陪练、学习规划、语言/编程辅导；高频但续费更依赖学习效果</li><li>教师侧：备课、教案、课堂活动设计、学情分析；最容易形成明确提效 ROI</li><li>学校/机构侧：招生咨询、助教、教务、服务台；更适合按席位、项目或年框收费</li><li>平台侧：安全审查、知识库、评测、监控与本地化能力，是上游关键壁垒</li><li>区域机会：资源稀缺与师资不足地区，对低成本 AI 导师需求更强</li></ul>
+            <footer>谁付费：学生/家长、教师、学校、培训机构、政府项目</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：案例与依据：
+- World Bank 指出 AI EdTech 在 LMIC 场景具有显著潜力，但必须适配本地语言、文化、课程与带宽条件。
+- 2026 World Bank 文章提到大厂教育化功能持续增加，同时强调非洲、拉美等地的供需缺口与机会。
+- 市场判断：教师侧和机构侧更容易率先形成预算闭环。</aside>
+      </section>
+
+      <section class="slide" data-index="3">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 4</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>竞争格局与商业化：赢家将具备什么能力？</h1>
+            <p>教育 Agent 的竞争，不只是模型能力竞争，而是“内容与课程体系 + 工作流设计 + 安全合规 + 分发渠道”的复合竞争。真正的赢家需要把 AI 能力嵌进教学流程，而不是停留在通用对话层。</p>
+            <ul><li>产品壁垒：课程/考试体系对齐、本地化表达、低幻觉率、可追踪可审计</li><li>商业模式：B2C 订阅、学校/机构许可、API/平台收费、项目制集成</li><li>关键指标：留存率、教师节省时间、学习提升证据、采购转化与续约率</li><li>升级路径：从单点 Copilot 演进为多步骤 Agent，再沉淀数据与工作流壁垒</li><li>主要风险：隐私、偏见、版权、教师替代焦虑，以及缺乏真实效果验证</li></ul>
+            <footer>竞争核心：不是“最聪明”，而是“最可信、最好用、最能交付结果”</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：支撑来源：
+- UNESCO AI Ethics 与教育 Guidance：隐私、公平、可解释、人的监督是底线。
+- World Bank 2025“5Ps”框架：Problem、Purpose、Place、People、Product，强调从教育问题出发，而非从工具出发。
+- 市场推论：教育 Agent 的长期竞争壁垒会更多体现在场景和制度适配，而不只是底模参数。</aside>
+      </section>
+
+      <section class="slide" data-index="4">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 5</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>未来 12–24 个月判断与建议</h1>
+            <p>未来 12–24 个月，教育 Agent 市场会从“泛聊天演示”转向“结果导向采购”。真正增长的，不是最会聊天的 Agent，而是最能提升学习结果、教师效率与校务服务体验的 Agent。</p>
+            <ul><li>优先关注三类方向：教师提效 Agent、学习陪练 Agent、校务服务 Agent</li><li>优先验证三项能力：本地课程适配、安全合规、效果评估</li><li>建议进入策略：先做垂直场景 MVP → 再做机构合作 → 最后扩展平台能力</li><li>结论：教育 Agent 是教育软件的新交互层，市场空间大，但赢者稀缺</li></ul>
+            <footer>本报告偏结构性与机会判断，非精确 TAM 测算</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：可引用案例：
+- World Bank：尼日利亚 Edo 项目中，AI tutoring + teacher guidance 在6周内带来约1.5–2年等效学习增益。
+- Khan Academy：AI 不直接给答案，而是以提问式引导学习，体现教育 Agent 的正确产品方向。
+- 结论：下一阶段关键在“可验证成效 + 可规模部署 + 可合规落地”。</aside>
+      </section>
+    <div class="bottom-bar">
+      <div id="counter">1 / 5</div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const exportMode = params.get('export');
+      if (exportMode) {
+        document.body.dataset.exportMode = exportMode;
+      }
+    })();
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    let currentIndex = 0;
+
+    function render(index) {
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentIndex));
+      if (counter) counter.textContent = (currentIndex + 1) + ' / ' + slides.length;
+      if (progressBar) progressBar.style.width = (((currentIndex + 1) / slides.length) * 100).toFixed(2) + '%';
+    }
+
+    function next() { render(currentIndex + 1); }
+    function prev() { render(currentIndex - 1); }
+
+    prevBtn?.addEventListener('click', prev);
+    nextBtn?.addEventListener('click', next);
+    fullscreenBtn?.addEventListener('click', async () => {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+        event.preventDefault();
+        next();
+      } else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+        event.preventDefault();
+        prev();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        render(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        render(slides.length - 1);
+      } else if (event.key.toLowerCase() === 'f') {
+        fullscreenBtn?.click();
+      }
+    });
+
+    render(0);
+  </script>
+</body>
+</html>

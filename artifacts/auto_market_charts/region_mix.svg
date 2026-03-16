@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
+  <text x="120" y="72" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="34" fill="#0F172A" font-weight="700" text-anchor="start">全球新能源车市场区域结构（2024）</text>
+<text x="120" y="106" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="400" text-anchor="start">单位：份额 %｜中国仍是最大市场，海外扩张重在本地化经营</text>
+<rect x="955" y="74" width="255" height="84" rx="20" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2" opacity="1"/>
+<text x="1082" y="110" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#F59E0B" font-weight="700" text-anchor="middle">海外机会 = 渠道 + 认证 + 服务</text>
+<text x="1082" y="140" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="middle">不是简单出口，而是体系输出</text>
+<rect x="130" y="240" width="1080" height="96" rx="24" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="130" y="240" width="626.4" height="96" rx="24" fill="#2563EB" stroke="none" stroke-width="1" opacity="1"/>
+<text x="443.2" y="297" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">中国 58%</text>
+<rect x="756.4" y="240" width="216.0" height="96" rx="24" fill="#10B981" stroke="none" stroke-width="1" opacity="1"/>
+<text x="864.4" y="297" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">欧洲 20%</text>
+<rect x="972.4" y="240" width="118.8" height="96" rx="24" fill="#F59E0B" stroke="none" stroke-width="1" opacity="1"/>
+<text x="1031.8" y="297" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">美国 11%</text>
+<rect x="1091.2" y="240" width="118.8" height="96" rx="24" fill="#94A3B8" stroke="none" stroke-width="1" opacity="1"/>
+<text x="1150.6000000000001" y="297" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">其他地区 11%</text>
+<rect x="250" y="430" width="780" height="38" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="250" y="430" width="754.0" height="38" rx="14" fill="#2563EB" stroke="none" stroke-width="1" opacity="1"/>
+<text x="140" y="458" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">中国</text>
+<text x="1050" y="458" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">58%</text>
+<rect x="250" y="520" width="780" height="38" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="250" y="520" width="260.0" height="38" rx="14" fill="#10B981" stroke="none" stroke-width="1" opacity="1"/>
+<text x="140" y="548" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">欧洲</text>
+<text x="1050" y="548" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">20%</text>
+<rect x="250" y="610" width="780" height="38" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="250" y="610" width="143.0" height="38" rx="14" fill="#F59E0B" stroke="none" stroke-width="1" opacity="1"/>
+<text x="140" y="638" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">美国</text>
+<text x="1050" y="638" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">11%</text>
+<rect x="250" y="700" width="780" height="38" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="250" y="700" width="143.0" height="38" rx="14" fill="#94A3B8" stroke="none" stroke-width="1" opacity="1"/>
+<text x="140" y="728" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">其他地区</text>
+<text x="1050" y="728" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="700" text-anchor="start">11%</text>
+</svg>

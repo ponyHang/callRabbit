@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <rect width="900" height="620" rx="28" fill="#F9FAFB"/>
+  <text x="56" y="62" font-size="30" font-family="Arial, Microsoft YaHei" fill="#0F172A" font-weight="700">合规护栏正在形成：教育 Agent 的监管要求高于通用 AI</text>
+  <text x="56" y="98" font-size="16" font-family="Arial, Microsoft YaHei" fill="#64748B">主要依据：UNESCO AI Ethics Recommendation 与 GenAI in Education Guidance</text>
+  <g font-family="Arial, Microsoft YaHei">
+    <rect x="60" y="150" width="180" height="140" rx="24" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+    <text x="150" y="205" text-anchor="middle" font-size="40" font-weight="700" fill="#1D4ED8">194</text>
+    <text x="150" y="240" text-anchor="middle" font-size="20" fill="#1E3A8A">成员国适用</text>
+    <text x="150" y="268" text-anchor="middle" font-size="14" fill="#475569">UNESCO 2021 AI伦理建议</text>
+
+    <rect x="260" y="150" width="180" height="140" rx="24" fill="#F0FDF4" stroke="#16A34A" stroke-width="3"/>
+    <text x="350" y="205" text-anchor="middle" font-size="40" font-weight="700" fill="#15803D">4</text>
+    <text x="350" y="240" text-anchor="middle" font-size="20" fill="#166534">核心价值</text>
+    <text x="350" y="268" text-anchor="middle" font-size="14" fill="#475569">人权、包容、公正、可持续</text>
+
+    <rect x="460" y="150" width="180" height="140" rx="24" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+    <text x="550" y="205" text-anchor="middle" font-size="40" font-weight="700" fill="#C2410C">10</text>
+    <text x="550" y="240" text-anchor="middle" font-size="20" fill="#9A3412">伦理原则</text>
+    <text x="550" y="268" text-anchor="middle" font-size="14" fill="#475569">透明、问责、隐私、人类监督等</text>
+
+    <rect x="660" y="150" width="180" height="140" rx="24" fill="#FDF2F8" stroke="#DB2777" stroke-width="3"/>
+    <text x="750" y="205" text-anchor="middle" font-size="40" font-weight="700" fill="#BE185D">11</text>
+    <text x="750" y="240" text-anchor="middle" font-size="20" fill="#9D174D">政策行动域</text>
+    <text x="750" y="268" text-anchor="middle" font-size="14" fill="#475569">覆盖教育、数据治理、环境等</text>
+  </g>
+  <g font-family="Arial, Microsoft YaHei" font-size="18" fill="#334155">
+    <text x="78" y="372">教育场景尤其需要关注：</text>
+    <text x="98" y="410">• 数据隐私与未成年人保护</text>
+    <text x="98" y="444">• 年龄适配与内容安全</text>
+    <text x="98" y="478">• 人类监督、可解释、可审计</text>
+    <text x="98" y="512">• 偏见、公平性与版权风险</text>
+  </g>
+  <rect x="450" y="350" width="380" height="180" rx="22" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
+  <text x="472" y="390" font-size="20" font-family="Arial, Microsoft YaHei" fill="#3730A3" font-weight="700">对商业化的直接影响</text>
+  <text x="472" y="430" font-size="17" font-family="Arial, Microsoft YaHei" fill="#334155">1. 校方采购更看重安全与可控，而不只看模型炫技</text>
+  <text x="472" y="462" font-size="17" font-family="Arial, Microsoft YaHei" fill="#334155">2. 机构级权限、日志、知识库会成为采购门槛</text>
+  <text x="472" y="494" font-size="17" font-family="Arial, Microsoft YaHei" fill="#334155">3. 合规能力会推动市场向平台型玩家集中</text>
+</svg>

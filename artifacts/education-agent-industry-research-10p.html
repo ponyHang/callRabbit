@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教育 Agent 市场分析报告（行业研究版）</title>
+  <style>
+    :root {
+      --body-bg: #eef2ff;
+      --topbar-bg: rgba(255, 255, 255, 0.9);
+      --slide-bg: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      --accent: #2563eb;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(37, 99, 235, 0.12);
+      --slide-width: 1366px;
+      --slide-height: 768px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      backdrop-filter: blur(16px);
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .topbar-title strong { font-size: 15px; }
+    .topbar-title span, .deck-author { color: var(--text-muted); font-size: 12px; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toolbar button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .deck {
+      padding: 28px 16px 64px;
+    }
+    .deck-header {
+      max-width: var(--slide-width);
+      margin: 0 auto 16px;
+      padding: 0 4px;
+      color: var(--text-muted);
+    }
+    .deck-subtitle { margin-top: 4px; }
+    .slide {
+      display: none;
+      width: min(var(--slide-width), calc(100vw - 32px));
+      min-height: calc(min(var(--slide-width), calc(100vw - 32px)) * (var(--slide-height) / var(--slide-width)));
+      margin: 0 auto;
+      padding: 52px 58px;
+      border-radius: 28px;
+      background: var(--slide-bg);
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide.active { display: block; }
+    .slide-meta {
+      margin-bottom: 22px;
+    }
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .slide-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      min-height: calc(100% - 54px);
+    }
+    .slide-content.with-media {
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    }
+    .slide-copy h1 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 3vw, 44px);
+      line-height: 1.1;
+    }
+    .slide-copy p {
+      margin: 0 0 14px;
+      font-size: clamp(17px, 1.5vw, 24px);
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .slide-copy ul {
+      margin: 18px 0 0;
+      padding-left: 24px;
+      display: grid;
+      gap: 12px;
+      font-size: clamp(18px, 1.55vw, 25px);
+      line-height: 1.65;
+    }
+    .slide-copy li::marker { color: var(--accent); }
+    .slide-copy footer {
+      margin-top: 22px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .slide-media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid var(--border);
+    }
+    .slide-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-notes {
+      position: absolute;
+      left: 58px;
+      right: 58px;
+      bottom: 26px;
+      color: var(--text-muted);
+      font-size: 12px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      opacity: 0.9;
+    }
+    .bottom-bar {
+      max-width: var(--slide-width);
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 0 4px;
+    }
+    .progress {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 160ms ease;
+    }
+    @media (max-width: 960px) {
+      .slide {
+        padding: 36px 28px;
+        border-radius: 20px;
+      }
+      .slide-content.with-media {
+        grid-template-columns: 1fr;
+      }
+      .slide-notes {
+        position: static;
+        margin-top: 18px;
+      }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .bottom-bar { display: none !important; }
+      .deck { padding: 0; }
+      .deck-header { display: none; }
+      .slide {
+        display: block !important;
+        width: 100%;
+        min-height: auto;
+        height: 100vh;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+    }
+    body[data-export-mode="pptx"] {
+      background: transparent;
+      overflow: hidden;
+    }
+    body[data-export-mode="pptx"] .topbar,
+    body[data-export-mode="pptx"] .deck-header,
+    body[data-export-mode="pptx"] .bottom-bar,
+    body[data-export-mode="pptx"] .slide-notes {
+      display: none !important;
+    }
+    body[data-export-mode="pptx"] .deck {
+      padding: 0;
+    }
+    body[data-export-mode="pptx"] .slide {
+      display: none !important;
+    }
+    body[data-export-mode="pptx"] .slide.active {
+      display: block !important;
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <strong>教育 Agent 市场分析报告（行业研究版）</strong>
+      <div class="deck-subtitle">偏行业研究版｜10页结构化分析｜加入数据图表、案例矩阵与产业链视角</div>
+      <div class="deck-author">GoRabbit</div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="secondary" id="prevBtn">上一页</button>
+      <button type="button" class="secondary" id="nextBtn">下一页</button>
+      <button type="button" id="fullscreenBtn">全屏演示</button>
+    </div>
+  </header>
+  <main class="deck">
+    <div class="deck-header">键盘支持：← →、PageUp / PageDown、Home / End、F 全屏</div>
+    
+      <section class="slide active" data-index="0">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 1</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>教育 Agent 市场分析报告（行业研究版）</h1>
+            <p>这是一份偏行业研究视角的教育 Agent 分析，不把它简单理解为“AI 聊天机器人”赛道，而是把它看成教育软件的新交互层与新工作流层。核心问题有三个：市场为何成立、谁会先付费、长期壁垒沉淀在哪里。</p>
+            <ul><li>研究对象：学生 Agent、教师 Agent、学校/校务 Agent、平台型 Agent</li><li>研究目标：判断需求成立性、场景优先级、商业化路径与竞争壁垒</li><li>核心结论：教育 Agent 已从概念展示转向场景化落地，但真正的赢家仍然稀缺</li></ul>
+            <footer>行业研究版｜10页结构化分析</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：封面页不要只读标题，建议直接抛出研究问题：教育 Agent 是不是一个独立成立的市场？它和通用 AI 聊天产品的区别是什么？谁会最先买单？这会帮助听众迅速进入研究语境。</aside>
+      </section>
+
+      <section class="slide" data-index="1">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 2</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>执行摘要：三个核心发现</h1>
+            <p>结论先行：教育 Agent 市场已经成立，但它并不是一个“统一大市场”，而是由教师提效、学习陪练、学校服务与平台能力四条线共同组成。短期最容易起量的是教师提效和校务服务；长期壁垒并不只在模型，而在课程适配、评测、合规与机构能力。</p>
+            <ul><li>发现 1：需求不是被 AI 创造出来的，而是长期教育供需矛盾被 AI 放大并重新组织</li><li>发现 2：教师 Agent 和学校服务 Agent 更容易形成明确 ROI 与采购预算</li><li>发现 3：长期竞争会从“谁更会聊天”转向“谁更能交付结果、通过采购、沉淀数据与工作流”</li></ul>
+            <footer>一句话摘要：教育 Agent 是教育数字化升级中的结果型 AI 产品</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：执行摘要页要像研究报告的 abstract。可以用“三个发现”讲完整个 deck 的逻辑，后续页面都只是展开论证。</aside>
+      </section>
+
+      <section class="slide" data-index="2">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 3</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>定义与边界：什么是教育 Agent</h1>
+            <p>教育 Agent 不是通用问答工具的简单改名，而是面向学习、教学、校务和平台治理的“任务型智能体”。它和传统教育软件的差别，不只是更会生成文字，而是能在具体教育流程中承担部分判断、执行、反馈与连接工作。</p>
+            <ul><li>学生 Agent：答疑、陪练、学习规划、错题追踪、语言/编程辅导</li><li>教师 Agent：备课、出题、批改建议、课堂活动设计、学情摘要</li><li>学校/校务 Agent：招生咨询、知识库问答、服务台、教务流程支持</li><li>平台 Agent：权限、审计、评测、RAG、监控与安全能力</li></ul>
+            <footer>定义重点：教育 Agent = 教育场景中的工作流型 AI，而不是泛聊天入口</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：这一页要解决概念混乱问题。可以强调教育 Agent 至少具备三个特征：场景上下文、流程嵌入、结果导向。与普通聊天机器人最大的差别，在于它能被放进真实教育工作流。</aside>
+      </section>
+
+      <section class="slide" data-index="3">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 4</span>
+        </div>
+        <div class="slide-content with-media">
+          <div class="slide-copy">
+            <h1>需求基础：学习危机与教育供给缺口</h1>
+            <p>教育 Agent 的机会底层，不是‘AI 很热’，而是教育系统长期存在结构性供需缺口：学生缺低成本个性化辅导，教师缺时间，地区之间教育资源差异大，而主流 AI 的训练语料又与本地教育语境存在明显错配。</p>
+            <ul><li>LMIC 约 70% 儿童在 10 岁前无法读懂简单文本</li><li>撒哈拉以南非洲学习贫困率约 86%</li><li>到 2050 年，非洲儿童占全球儿童比例约 1/3</li><li>现有 AI 训练数据来自非洲与南美的比例仅约 0.2%，本地语境与课程代表性不足</li></ul>
+            <footer>依据：World Bank 公开材料整理；图示强调需求规模与数据错配并存</footer>
+          </div>
+          <div class="slide-media"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGOEZBRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRUVGNEZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXIxIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0RjQ2RTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjU2M0VCIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYyMCIgcng9IjI4IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDx0ZXh0IHg9IjU2IiB5PSI2MiIgZm9udC1zaXplPSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZpbGw9IiMwRjE3MkEiIGZvbnQtd2VpZ2h0PSI3MDAiPuaVmeiCsiBBZ2VudCDnmoTpnIDmsYLln7rnoYDvvJrlrabkuaDljbHmnLogKyDku6PooajmgKflpLHooaE8L3RleHQ+CiAgPHRleHQgeD0iNTYiIHk9Ijk4IiBmb250LXNpemU9IjE2IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzY0NzQ4QiI+5Y2V5L2N77yaJe+8jOaVsOWAvOadpeiHqiBXb3JsZCBCYW5rIDIwMjXigJMyMDI2IOWFrOW8gOadkOaWmTwvdGV4dD4KICA8bGluZSB4MT0iMTYwIiB5MT0iNTIwIiB4Mj0iODIwIiB5Mj0iNTIwIiBzdHJva2U9IiNDQkQ1RTEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSIxNjAiIHkxPSIxNjAiIHgyPSIxNjAiIHkyPSI1MjAiIHN0cm9rZT0iI0NCRDVFMSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM2NDc0OEIiPgogICAgPHRleHQgeD0iMTUwIiB5PSI1MjUiIHRleHQtYW5jaG9yPSJlbmQiPjA8L3RleHQ+CiAgICA8dGV4dCB4PSIyODIiIHk9IjUyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjA8L3RleHQ+CiAgICA8dGV4dCB4PSI0MTQiIHk9IjUyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDA8L3RleHQ+CiAgICA8dGV4dCB4PSI1NDYiIHk9IjUyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjA8L3RleHQ+CiAgICA8dGV4dCB4PSI2NzgiIHk9IjUyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ODA8L3RleHQ+CiAgICA8dGV4dCB4PSI4MTAiIHk9IjUyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTAwPC90ZXh0PgogIDwvZz4KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzMzNDE1NSI+CiAgICA8dGV4dCB4PSI1NiIgeT0iMjAwIj5MTUlDIDEw5bKB5YmN5peg5rOV6K+75oeC566A5Y2V5paH5pysPC90ZXh0PgogICAgPHRleHQgeD0iNTYiIHk9IjI4MCI+5pKS5ZOI5ouJ5Lul5Y2X6Z2e5rSy5a2m5Lmg6LSr5Zuw546HPC90ZXh0PgogICAgPHRleHQgeD0iNTYiIHk9IjM2MCI+MjA1MOW5tOmdnua0suWEv+erpeWNoOWFqOeQg+avlOmHjTwvdGV4dD4KICAgIDx0ZXh0IHg9IjU2IiB5PSI0NDAiPkFJ6K6t57uD5pWw5o2u5p2l6Ieq6Z2e5rSyK+WNl+e+jjwvdGV4dD4KICA8L2c+CiAgPHJlY3QgeD0iMTYwIiB5PSIxNzYiIHdpZHRoPSI0NjIiIGhlaWdodD0iMzQiIHJ4PSIxNyIgZmlsbD0idXJsKCNiYXIxKSIvPgogIDxyZWN0IHg9IjE2MCIgeT0iMjU2IiB3aWR0aD0iNTY4IiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9InVybCgjYmFyMSkiLz4KICA8cmVjdCB4PSIxNjAiIHk9IjMzNiIgd2lkdGg9IjIxOCIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSJ1cmwoI2JhcjEpIi8+CiAgPHJlY3QgeD0iMTYwIiB5PSI0MTYiIHdpZHRoPSIyIiBoZWlnaHQ9IjM0IiByeD0iMSIgZmlsbD0idXJsKCNiYXIxKSIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj4KICAgIDx0ZXh0IHg9IjYzOCIgeT0iMjAwIj43MCU8L3RleHQ+CiAgICA8dGV4dCB4PSI3NDQiIHk9IjI4MCI+ODYlPC90ZXh0PgogICAgPHRleHQgeD0iMzk0IiB5PSIzNjAiPjMzJTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4MCIgeT0iNDQwIj4wLjIlPC90ZXh0PgogIDwvZz4KICA8cmVjdCB4PSI1NiIgeT0iNTQ4IiB3aWR0aD0iNzg4IiBoZWlnaHQ9IjQ0IiByeD0iMTQiIGZpbGw9IiNFMEU3RkYiLz4KICA8dGV4dCB4PSI3NCIgeT0iNTc2IiBmb250LXNpemU9IjE4IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzM3MzBBMyIgZm9udC13ZWlnaHQ9IjcwMCI+5Zu+56S65ZCr5LmJ77ya6ZyA5rGC5b6I5aSn77yM5L2G5Li75rWBIEFJIOiuree7g+aVsOaNruS4juacrOWcsOaVmeiCsuWcuuaZr+S4pemHjemUpemFje+8jOacrOWcsOWMluaVmeiCsiBBZ2VudCDlrZjlnKjnu5PmnoTmgKfmnLrkvJrjgII8L3RleHQ+Cjwvc3ZnPg==" alt="slide-4" /></div>
+        </div>
+        <aside class="slide-notes">备注：这是全篇第一张核心数据图。讲法建议是：需求大、资源缺、语料又错配，所以教育 Agent 在很多地区并不是锦上添花，而是有可能成为低成本个性化教育供给方式。</aside>
+      </section>
+
+      <section class="slide" data-index="4">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 5</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>为什么是现在：模型成熟与教育痛点开始交汇</h1>
+            <p>教育 Agent 之所以在 2023–2026 年之间开始成型，不是单一变量推动，而是供给端与需求端共同成熟：大模型、多模态与工作流编排提供了能力底座；学习效果、教师减负、教育公平与监管护栏则共同推动场景化落地。</p>
+            <ul><li>供给端：GPT-4 级别模型、多模态、RAG、工作流编排，使 Agent 从问答走向执行</li><li>需求端：教师备课、批改、反馈、行政事务等高频刚需明确存在</li><li>产品端：Khanmigo、Duolingo Max 等产品验证了“教育化 AI”而非“泛对话 AI”的路线</li><li>治理端：UNESCO 强调数据隐私、年龄适配、人类监督，推动行业从野蛮试用走向规范部署</li></ul>
+            <footer>为什么是现在：能力成熟 × 痛点明确 × 场景清晰 × 治理开始成型</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：这一页是承上启下。建议把“为什么现在”讲成四股力量的交汇，而不是只归因于模型进步。这样会更像行业研究，而不是技术宣传。</aside>
+      </section>
+
+      <section class="slide" data-index="5">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 6</span>
+        </div>
+        <div class="slide-content with-media">
+          <div class="slide-copy">
+            <h1>市场信号：从概念验证走向真实应用</h1>
+            <p>教育 AI 不再只是概念展示，已经出现 adoption 与 efficacy 的双重信号：一方面有大规模覆盖案例，另一方面也出现了真实学习增益的证据。虽然各项目统计口径不同，但足以说明赛道正在从试验走向应用。</p>
+            <ul><li>印度 Rajasthan：AI 阅卷项目触达约 450 万答卷/学生规模</li><li>塞拉利昂远程教育项目触达约 100 万学习者</li><li>肯尼亚 EIDU 触达约 40 万儿童</li><li>Khan Academy 已与 500+ 公立学区和学校合作部署</li><li>尼日利亚 Edo 项目 6 周学习增益约等效 1.5–2 年常规 schooling</li></ul>
+            <footer>研究解读：规模信号与效果信号同时出现，是赛道成立的重要前提</footer>
+          </div>
+          <div class="slide-media"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnMiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjhGQUZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0VDRkVGRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFyMiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDg5MUIyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBGNzY2RSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZzIpIi8+CiAgPHRleHQgeD0iNTYiIHk9IjYyIiBmb250LXNpemU9IjMwIiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzBGMTcyQSIgZm9udC13ZWlnaHQ9IjcwMCI+QUkgRWRUZWNoIOW3suWHuueOsOinhOaooeWMluS4juaViOaenOmqjOivgeS/oeWPtzwvdGV4dD4KICA8dGV4dCB4PSI1NiIgeT0iOTgiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmaWxsPSIjNjQ3NDhCIj7kuI3lkIzpobnnm67lj6PlvoTkuI3lkIzvvIzkuIvlm77nlKjkuo7lsZXnpLogYWRvcHRpb24gLyBlZmZpY2FjeSDkv6Hlj7fvvIzogIzpnZ7nu5/kuIDlj6PlvoTmr5TovoM8L3RleHQ+CiAgPGxpbmUgeDE9IjIzMCIgeTE9IjUyMCIgeDI9IjgyMCIgeTI9IjUyMCIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iMjMwIiB5MT0iMTQwIiB4Mj0iMjMwIiB5Mj0iNTIwIiBzdHJva2U9IiNDQkQ1RTEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmb250LXNpemU9IjE1IiBmaWxsPSIjNjQ3NDhCIj4KICAgIDx0ZXh0IHg9IjIzMCIgeT0iNTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PgogICAgPHRleHQgeD0iMzc4IiB5PSI1NDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjFNPC90ZXh0PgogICAgPHRleHQgeD0iNTI2IiB5PSI1NDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjJNPC90ZXh0PgogICAgPHRleHQgeD0iNjc0IiB5PSI1NDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjNNPC90ZXh0PgogICAgPHRleHQgeD0iODIyIiB5PSI1NDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQuNU08L3RleHQ+CiAgPC9nPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzM0MTU1Ij4KICAgIDx0ZXh0IHg9IjU2IiB5PSIxOTYiPuWNsOW6piBSYWphc3RoYW7vvJpBSSDpmIXljbc8L3RleHQ+CiAgICA8dGV4dCB4PSI1NiIgeT0iMjc2Ij7loZ7mi4nliKnmmILvvJrnlqvmg4Xov5znqIvmlZnogrI8L3RleHQ+CiAgICA8dGV4dCB4PSI1NiIgeT0iMzU2Ij7ogq/lsLzkuprvvJpFSURVIOS9v+eUqOWEv+erpTwvdGV4dD4KICAgIDx0ZXh0IHg9IjU2IiB5PSI0MzYiPktoYW4gQWNhZGVteSDlkIjkvZzmoKHljLov5a2m5qChPC90ZXh0PgogIDwvZz4KICA8cmVjdCB4PSIyMzAiIHk9IjE3MiIgd2lkdGg9IjU5MiIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSJ1cmwoI2JhcjIpIi8+CiAgPHJlY3QgeD0iMjMwIiB5PSIyNTIiIHdpZHRoPSIxMzEiIGhlaWdodD0iMzQiIHJ4PSIxNyIgZmlsbD0idXJsKCNiYXIyKSIvPgogIDxyZWN0IHg9IjIzMCIgeT0iMzMyIiB3aWR0aD0iNTIiIGhlaWdodD0iMzQiIHJ4PSIxNyIgZmlsbD0idXJsKCNiYXIyKSIvPgogIDxyZWN0IHg9IjIzMCIgeT0iNDEyIiB3aWR0aD0iOCIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSJ1cmwoI2JhcjIpIi8+CiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPgogICAgPHRleHQgeD0iODM2IiB5PSIxOTYiPjQuNU08L3RleHQ+CiAgICA8dGV4dCB4PSIzNzUiIHk9IjI3NiI+MU08L3RleHQ+CiAgICA8dGV4dCB4PSIyOTYiIHk9IjM1NiI+NDAwSzwvdGV4dD4KICAgIDx0ZXh0IHg9IjI1MiIgeT0iNDM2Ij41MDArPC90ZXh0PgogIDwvZz4KICA8cmVjdCB4PSI1NiIgeT0iNTYyIiB3aWR0aD0iNzg4IiBoZWlnaHQ9IjM0IiByeD0iMTIiIGZpbGw9IiNDQ0ZCRjEiLz4KICA8dGV4dCB4PSI3MiIgeT0iNTg0IiBmb250LXNpemU9IjE3IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzExNUU1OSIgZm9udC13ZWlnaHQ9IjcwMCI+5Y+m5LiA5Liq5YWz6ZSu5pWI5p6c5L+h5Y+377ya5bC85pel5Yip5LqaIEVkbyDpobnnm64gNiDlkajlrabkuaDlop7nm4rnuqbnrYnmlYggMS414oCTMiDlubTluLjop4Qgc2Nob29saW5n44CCPC90ZXh0Pgo8L3N2Zz4=" alt="slide-6" /></div>
+        </div>
+        <aside class="slide-notes">备注：这一页要避免把不同项目直接横向比较成同一口径，而是强调：教育 Agent 已经在‘规模’和‘效果’两个维度同时出现信号，这和很多只停留在 Demo 的 AI 赛道不同。</aside>
+      </section>
+
+      <section class="slide" data-index="6">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 7</span>
+        </div>
+        <div class="slide-content with-media">
+          <div class="slide-copy">
+            <h1>场景与付费结构：谁在用、谁在买、谁在付费</h1>
+            <p>教育 Agent 的市场不是单线型赛道，而是围绕“谁在使用、谁在采购、谁在付费”形成多层结构。学生是高频使用者，但教师和学校往往是更早形成预算闭环的采购对象。</p>
+            <ul><li>学生侧：答疑、陪练、学习规划频次高，但续费更依赖效果与家长信任</li><li>教师侧：备课、批改、反馈、学情分析 ROI 明确，是最容易率先切入的场景</li><li>学校/机构侧：招生咨询、教务问答、AI 助教、服务台，更适合项目费或席位费</li><li>平台侧：安全审查、知识库、评测、监控、本地化能力，是上游关键壁垒</li></ul>
+            <footer>研究判断：教师提效 → 校务服务 → 学生陪练 → 平台能力，是更现实的落地顺序</footer>
+          </div>
+          <div class="slide-media"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIyOCIgZmlsbD0iI0Y4RkFGQyIvPgogIDx0ZXh0IHg9IjU2IiB5PSI2MiIgZm9udC1zaXplPSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZpbGw9IiMwRjE3MkEiIGZvbnQtd2VpZ2h0PSI3MDAiPuS5sOWNlemhuuW6j+efqemYte+8muiwgeacgOWPr+iDveeOh+WFiOmHh+i0reaVmeiCsiBBZ2VudDwvdGV4dD4KICA8dGV4dCB4PSI1NiIgeT0iOTgiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmaWxsPSIjNjQ3NDhCIj7or7TmmI7vvJrkuLrliIbmnpDmoYbmnrblm77vvIzkuI3mmK/lpJbpg6jnu5/orqHvvJvmqKrovbQ96aKE566X5riF5pmw5bqm77yM57q16L20PemDqOe9suWkjeadguW6pjwvdGV4dD4KICA8bGluZSB4MT0iMTcwIiB5MT0iNDkwIiB4Mj0iNzgwIiB5Mj0iNDkwIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSIxNzAiIHkxPSIxNTAiIHgyPSIxNzAiIHkyPSI0OTAiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjQ3NSIgeTE9IjE1MCIgeDI9IjQ3NSIgeTI9IjQ5MCIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2UtZGFzaGFycmF5PSI4IDgiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSIxNzAiIHkxPSIzMjAiIHgyPSI3ODAiIHkyPSIzMjAiIHN0cm9rZT0iI0NCRDVFMSIgc3Ryb2tlLWRhc2hhcnJheT0iOCA4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI3NzUiIHk9IjUyOCIgZm9udC1zaXplPSIxOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZpbGw9IiMzMzQxNTUiIHRleHQtYW5jaG9yPSJlbmQiPumihOeul+abtOa4heaZsCDihpI8L3RleHQ+CiAgPHRleHQgeD0iMTAyIiB5PSIxNjIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmaWxsPSIjMzM0MTU1IiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMTAyIDE2MikiPumDqOe9suabtOWkjeadgiDihpI8L3RleHQ+CiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM2NDc0OEIiPgogICAgPHRleHQgeD0iMTg4IiB5PSIzMTIiPuS9juWkjeadgjwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4OCIgeT0iMTgyIj7pq5jlpI3mnYI8L3RleHQ+CiAgICA8dGV4dCB4PSIxODgiIHk9IjUxNiI+5L2O6aKE566X5riF5pmwPC90ZXh0PgogICAgPHRleHQgeD0iNjYwIiB5PSI1MTYiPumrmOmihOeul+a4heaZsDwvdGV4dD4KICA8L2c+CiAgPGc+CiAgICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSIyNjAiIHI9IjU2IiBmaWxsPSIjREJFQUZFIiBzdHJva2U9IiMyNTYzRUIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHRleHQgeD0iMzAwIiB5PSIyNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmaWxsPSIjMUQ0RUQ4IiBmb250LXdlaWdodD0iNzAwIj7lrabnlJ8gQWdlbnQ8L3RleHQ+CiAgICA8dGV4dCB4PSIzMDAiIHk9IjI3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZpbGw9IiMxRTNBOEEiPumrmOmike+8jOS9hue7rei0ueeci+aViOaenDwvdGV4dD4KCiAgICA8Y2lyY2xlIGN4PSI1OTAiIGN5PSIyNzAiIHI9IjYyIiBmaWxsPSIjRENGQ0U3IiBzdHJva2U9IiMxNkEzNEEiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHRleHQgeD0iNTkwIiB5PSIyNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmaWxsPSIjMTY2NTM0IiBmb250LXdlaWdodD0iNzAwIj7mlZnluIggQWdlbnQ8L3RleHQ+CiAgICA8dGV4dCB4PSI1OTAiIHk9IjI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMxNjY1MzQiPlJPSSDmmI7noa7vvIzmnIDmmJPliIflhaU8L3RleHQ+CgogICAgPGNpcmNsZSBjeD0iNjQwIiBjeT0iMzk1IiByPSI2NiIgZmlsbD0iI0ZFRjNDNyIgc3Ryb2tlPSIjRDk3NzA2IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDx0ZXh0IHg9IjY0MCIgeT0iMzg3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzkyNDAwRSIgZm9udC13ZWlnaHQ9IjcwMCI+5qCh5YqhL+WtpuagoSBBZ2VudDwvdGV4dD4KICAgIDx0ZXh0IHg9IjY0MCIgeT0iNDEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzkyNDAwRSI+5ZCI5ZCM5aSn77yM5L2G6YeH6LSt5ZGo5pyf6ZW/PC90ZXh0PgoKICAgIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjQwMCIgcj0iNTIiIGZpbGw9IiNFREU5RkUiIHN0cm9rZT0iIzdDM0FFRCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSIzNjAiIHk9IjM5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZpbGw9IiM2RDI4RDkiIGZvbnQtd2VpZ2h0PSI3MDAiPuW5s+WPsCBBZ2VudDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2MCIgeT0iNDE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzVCMjFCNiI+5YGP5LiK5ri477yM5ZGo5pyf5pu06ZW/PC90ZXh0PgogIDwvZz4KICA8cmVjdCB4PSI1NiIgeT0iNTQ4IiB3aWR0aD0iNzg4IiBoZWlnaHQ9IjQyIiByeD0iMTMiIGZpbGw9IiNFMkU4RjAiLz4KICA8dGV4dCB4PSI3MiIgeT0iNTc1IiBmb250LXNpemU9IjE3IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzMzNDE1NSIgZm9udC13ZWlnaHQ9IjcwMCI+5bu66K6u6aG65bqP77ya5pWZ5biI5o+Q5pWIIOKGkiDmoKHliqHmnI3liqEg4oaSIOWtpueUn+mrmOmikemZque7gyDihpIg5bmz5Y+w5YyW5a6J5YWo5LiO6K+E5rWL6IO95Yqb44CCPC90ZXh0Pgo8L3N2Zz4=" alt="slide-7" /></div>
+        </div>
+        <aside class="slide-notes">备注：这一页是商业化路径判断页。可以强调：学生端看起来市场很大，但教师与学校端往往更早形成采购闭环，因为 ROI 和职责更清晰。</aside>
+      </section>
+
+      <section class="slide" data-index="7">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 8</span>
+        </div>
+        <div class="slide-content with-media">
+          <div class="slide-copy">
+            <h1>代表案例：教育 Agent 的产品形态正在分化</h1>
+            <p>从代表案例看，教育 Agent 的产品方向已经开始分化：有的强调学习导师，有的强调语言陪练，有的强调学校服务，有的强调课程/考试对齐。赛道正在从‘一个 AI 助手’走向‘多种教育工作角色的 Agent 化’。</p>
+            <ul><li>Khanmigo：强调苏格拉底式提问，不直接给答案，更接近教育导师路径</li><li>Duolingo Max：通过 Roleplay 与 Video Call 提升高频交互与口语练习价值</li><li>学校/机构服务 Agent：更适合做招生咨询、知识库问答、教务流程自动化</li><li>本地化课程型 Agent：真正壁垒在课程适配、效果验证与家长/学校信任</li></ul>
+            <footer>案例启示：产品分化越清晰，商业逻辑越清晰；教育 Agent 不会只有一种形态</footer>
+          </div>
+          <div class="slide-media"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIyOCIgZmlsbD0iI0ZBRkFGOSIvPgogIDx0ZXh0IHg9IjU2IiB5PSI2MCIgZm9udC1zaXplPSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMTE4MjciPuS7o+ihqOahiOS+i+efqemYte+8muaVmeiCsiBBZ2VudCDnmoTkuqflk4HmlrnlkJHlt7Lnu4/lvIDlp4vliIbljJY8L3RleHQ+CiAgPHRleHQgeD0iNTYiIHk9Ijk2IiBmb250LXNpemU9IjE2IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzZCNzI4MCI+5Y+j5b6E77ya55So5LqO6KGM5Lia56CU56m25bGV56S677yM5LiN5piv56m35bC95ZCN5Y2V77yb5by66LCD4oCc5Lqn5ZOB5pa55ZCRICsg5ZWG5Lia6YC76L6R4oCdPC90ZXh0PgoKICA8cmVjdCB4PSI1NiIgeT0iMTMwIiB3aWR0aD0iNzg4IiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiNFNUU3RUIiLz4KICA8dGV4dCB4PSI5NCIgeT0iMTY4IiBmb250LXNpemU9IjE4IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM3NDE1MSI+5qGI5L6LPC90ZXh0PgogIDx0ZXh0IHg9IjI1MCIgeT0iMTY4IiBmb250LXNpemU9IjE4IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM3NDE1MSI+5Li76KaB5a6a5L2NPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iMTY4IiBmb250LXNpemU9IjE4IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM3NDE1MSI+5YW45Z6L5Yqf6IO9PC90ZXh0PgogIDx0ZXh0IHg9IjY1MCIgeT0iMTY4IiBmb250LXNpemU9IjE4IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzM3NDE1MSI+5ZWG5Lia5ZCv56S6PC90ZXh0PgoKICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzExMTgyNyI+CiAgICA8cmVjdCB4PSI1NiIgeT0iMTk4IiB3aWR0aD0iNzg4IiBoZWlnaHQ9IjkwIiByeD0iMTQiIGZpbGw9IiNFRkY2RkYiLz4KICAgIDx0ZXh0IHg9Ijk0IiB5PSIyMzUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxRDRFRDgiPktoYW5taWdvPC90ZXh0PgogICAgPHRleHQgeD0iMjUwIiB5PSIyMzUiPuWtpuS5oOWvvOW4iCArIOaVmeW4iOWKqeaJizwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1MCIgeT0iMjI0Ij7oi4/moLzmi4nlupXlvI/mj5Dpl67jgIHor77loILlhoXovoXlr7zjgIE8L3RleHQ+CiAgICA8dGV4dCB4PSI0NTAiIHk9IjI0OCI+5pWZ5qGIL2V4aXQgdGlja2V0L+WtpuaDheaUr+aMgTwvdGV4dD4KICAgIDx0ZXh0IHg9IjY1MCIgeT0iMjI0Ij7lvLrosIPigJzkuI3nm7TmjqXnu5nnrZTmoYjigJ3vvIw8L3RleHQ+CiAgICA8dGV4dCB4PSI2NTAiIHk9IjI0OCI+5pu05o6l6L+R5pWZ6IKyIEFnZW50IOato+e7n+i3r+W+hDwvdGV4dD4KCiAgICA8cmVjdCB4PSI1NiIgeT0iMjk4IiB3aWR0aD0iNzg4IiBoZWlnaHQ9IjkwIiByeD0iMTQiIGZpbGw9IiNFQ0ZERjUiLz4KICAgIDx0ZXh0IHg9Ijk0IiB5PSIzMzUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNTgwM0QiPkR1b2xpbmdvIE1heDwvdGV4dD4KICAgIDx0ZXh0IHg9IjI1MCIgeT0iMzM1Ij7or63oqIDlrabkuaDpmarnu4MgQWdlbnQ8L3RleHQ+CiAgICA8dGV4dCB4PSI0NTAiIHk9IjMyNCI+Um9sZXBsYXnjgIFWaWRlbyBDYWxs44CBPC90ZXh0PgogICAgPHRleHQgeD0iNDUwIiB5PSIzNDgiPuS4quaAp+WMluWPjemmiOS4juWkjeebmDwvdGV4dD4KICAgIDx0ZXh0IHg9IjY1MCIgeT0iMzI0Ij7pq5jpopEgQjJDIOiuoumYheWPr+ihjO+8jDwvdGV4dD4KICAgIDx0ZXh0IHg9IjY1MCIgeT0iMzQ4Ij7kvYbopoHmsYLlvLrkuqTkupLkuI7mjIHnu63lhoXlrrnov5DokKU8L3RleHQ+CgogICAgPHJlY3QgeD0iNTYiIHk9IjM5OCIgd2lkdGg9Ijc4OCIgaGVpZ2h0PSI5MCIgcng9IjE0IiBmaWxsPSIjRkZGN0VEIi8+CiAgICA8dGV4dCB4PSI5NCIgeT0iNDM1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzI0MTBDIj7lrabmoKEv5py65p6E5pyN5YqhIEFnZW50PC90ZXh0PgogICAgPHRleHQgeD0iMjUwIiB5PSI0MzUiPuagoeWKoeacjeWKoeS4juaVmeWKoemXruetlDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1MCIgeT0iNDI0Ij7mi5vnlJ/lkqjor6LjgIHmnI3liqHlj7DjgIHnn6Xor4blupPpl67nrZTjgIE8L3RleHQ+CiAgICA8dGV4dCB4PSI0NTAiIHk9IjQ0OCI+5rWB56iL6Ieq5Yqo5YyWPC90ZXh0PgogICAgPHRleHQgeD0iNjUwIiB5PSI0MjQiPuabtOWuueaYk+W9ouaIkOmhueebrumihOeul++8jDwvdGV4dD4KICAgIDx0ZXh0IHg9IjY1MCIgeT0iNDQ4Ij7kvYbpnIDopoHmnYPpmZDjgIHlrqHorqHkuI7mnKzlnLDpg6jnvbI8L3RleHQ+CgogICAgPHJlY3QgeD0iNTYiIHk9IjQ5OCIgd2lkdGg9Ijc4OCIgaGVpZ2h0PSI5MCIgcng9IjE0IiBmaWxsPSIjRjVGM0ZGIi8+CiAgICA8dGV4dCB4PSI5NCIgeT0iNTM1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjN0MzQUVEIj7mnKzlnLDljJblrabkuaAgQWdlbnQ8L3RleHQ+CiAgICA8dGV4dCB4PSIyNTAiIHk9IjUzNSI+6K++56iLL+iAg+ivleWvuem9kOWei+i+heWvvDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1MCIgeT0iNTI0Ij7kvZzkuJrpmarnu4PjgIHplJnpopjov73ouKrjgIE8L3RleHQ+CiAgICA8dGV4dCB4PSI0NTAiIHk9IjU0OCI+6ICD6K+V6Lev5b6E6KeE5YiSPC90ZXh0PgogICAgPHRleHQgeD0iNjUwIiB5PSI1MjQiPuecn+ato+WjgeWekuWcqOivvueoi+mAgumFjeOAgTwvdGV4dD4KICAgIDx0ZXh0IHg9IjY1MCIgeT0iNTQ4Ij7mlYjmnpzpqozor4HkuI7lrrbplb/kv6Hku7s8L3RleHQ+CiAgPC9nPgo8L3N2Zz4=" alt="slide-8" /></div>
+        </div>
+        <aside class="slide-notes">备注：这页用案例回答‘产品究竟长什么样’。不要只列品牌名，而是要提炼每类产品背后的教育逻辑与商业逻辑。</aside>
+      </section>
+
+      <section class="slide" data-index="8">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 9</span>
+        </div>
+        <div class="slide-content with-media">
+          <div class="slide-copy">
+            <h1>产业链与竞争格局：竞争不只发生在应用层</h1>
+            <p>教育 Agent 的竞争不只发生在应用层。短期最吸引眼球的是教育应用，但中期真正决定能否进入机构采购、形成长期护城河的，往往是平台工具层与分发采购层。</p>
+            <ul><li>底层模型层：决定能力上限，但难单独形成教育专属壁垒</li><li>平台工具层：RAG、工作流、权限、审计、评测、安全，决定机构可部署性</li><li>教育应用层：学生 Tutor、教师 Copilot、校务 Agent，决定用户体验与场景价值</li><li>分发采购层：学校、学区、机构、家长，决定商业增速与预算稳定性</li></ul>
+            <footer>竞争核心：不是谁最聪明，而是谁最懂教育场景、最能进机构、最能交付结果</footer>
+          </div>
+          <div class="slide-media"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIyOCIgZmlsbD0iI0Y4RkFGQyIvPgogIDx0ZXh0IHg9IjU2IiB5PSI2MCIgZm9udC1zaXplPSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuaVmeiCsiBBZ2VudCDkuqfkuJrku7flgLzpk77vvJrnq57kuonkuI3lj6rlj5HnlJ/lnKjlupTnlKjlsYI8L3RleHQ+CiAgPHRleHQgeD0iNTYiIHk9Ijk2IiBmb250LXNpemU9IjE2IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzY0NzQ4QiI+56CU56m25Yik5pat77ya55+t5pyf55yL5bqU55So5YiH5Y+j77yM5Lit5pyf55yL5bmz5Y+w6IO95Yqb77yM6ZW/5pyf55yL5Yi25bqm5LiO5pWw5o2u5aOB5Z6SPC90ZXh0PgoKICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSI+CiAgICA8cmVjdCB4PSI4NCIgeT0iMTQ4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjMyMCIgcng9IjI0IiBmaWxsPSIjREJFQUZFIiBzdHJva2U9IiMyNTYzRUIiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHRleHQgeD0iMTc0IiB5PSIxOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxRDRFRDgiPuW6leWxguaooeWei+WxgjwvdGV4dD4KICAgIDx0ZXh0IHg9IjE3NCIgeT0iMjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMEYxNzJBIj7pgJrnlKjlpKfmqKHlnos8L3RleHQ+CiAgICA8dGV4dCB4PSIxNzQiIHk9IjI3NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzBGMTcyQSI+5aSa5qih5oCB6IO95YqbPC90ZXh0PgogICAgPHRleHQgeD0iMTc0IiB5PSIzMDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwRjE3MkEiPuivremfsy/op4bpopEv5o6o55CGPC90ZXh0PgogICAgPHRleHQgeD0iMTc0IiB5PSIzNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM0NzU1NjkiPuWGs+WumuS4iumZkDwvdGV4dD4KICAgIDx0ZXh0IHg9IjE3NCIgeT0iMzc0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNDc1NTY5Ij7kvYbpmr7lvaLmiJDmlZnogrLkuJPlsZ7lo4HlnpI8L3RleHQ+CgogICAgPHJlY3QgeD0iMjg2IiB5PSIxMjgiIHdpZHRoPSIxODAiIGhlaWdodD0iMzQwIiByeD0iMjQiIGZpbGw9IiNFMEYyRkUiIHN0cm9rZT0iIzA4OTFCMiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSIzNzYiIHk9IjE3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGNzY2RSI+5bmz5Y+w5bel5YW35bGCPC90ZXh0PgogICAgPHRleHQgeD0iMzc2IiB5PSIyMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwRjE3MkEiPuefpeivhuW6kyAvIFJBRzwvdGV4dD4KICAgIDx0ZXh0IHg9IjM3NiIgeT0iMjU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMEYxNzJBIj7lt6XkvZzmtYHnvJbmjpI8L3RleHQ+CiAgICA8dGV4dCB4PSIzNzYiIHk9IjI4NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzBGMTcyQSI+5p2D6ZmQIC8g5a6h6K6hIC8g6K+E5rWLPC90ZXh0PgogICAgPHRleHQgeD0iMzc2IiB5PSIzMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwRjE3MkEiPuWuieWFqOS4juebkeaOpzwvdGV4dD4KICAgIDx0ZXh0IHg9IjM3NiIgeT0iMzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNDc1NTY5Ij7lhrPlrprog73lkKbov5vlhaXmnLrmnoTph4fotK08L3RleHQ+CiAgICA8dGV4dCB4PSIzNzYiIHk9IjM4NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzQ3NTU2OSI+5piv5Lit5pyf5YWz6ZSu5aOB5Z6SPC90ZXh0PgoKICAgIDxyZWN0IHg9IjQ4OCIgeT0iMTA4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjM2MCIgcng9IjI0IiBmaWxsPSIjRENGQ0U3IiBzdHJva2U9IiMxNkEzNEEiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHRleHQgeD0iNTc4IiB5PSIxNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNjY1MzQiPuaVmeiCsuW6lOeUqOWxgjwvdGV4dD4KICAgIDx0ZXh0IHg9IjU3OCIgeT0iMjA0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMEYxNzJBIj7lrabnlJ8gVHV0b3IgQWdlbnQ8L3RleHQ+CiAgICA8dGV4dCB4PSI1NzgiIHk9IjIzNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzBGMTcyQSI+5pWZ5biIIENvcGlsb3Q8L3RleHQ+CiAgICA8dGV4dCB4PSI1NzgiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzBGMTcyQSI+5qCh5YqhIFNlcnZpY2UgQWdlbnQ8L3RleHQ+CiAgICA8dGV4dCB4PSI1NzgiIHk9IjI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzBGMTcyQSI+6ICD6K+VL+ivvueoi+Wvuem9kOWKqeaJizwvdGV4dD4KICAgIDx0ZXh0IHg9IjU3OCIgeT0iMzQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNDc1NTY5Ij7lhrPlrprnlKjmiLfkvZPpqozkuI7lnLrmma/ku7flgLw8L3RleHQ+CiAgICA8dGV4dCB4PSI1NzgiIHk9IjM2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzQ3NTU2OSI+5piv5pyA5YWI6LW36YeP55qE5bGCPC90ZXh0PgoKICAgIDxyZWN0IHg9IjY5MCIgeT0iMTQ4IiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjMyMCIgcng9IjI0IiBmaWxsPSIjRkVGM0M3IiBzdHJva2U9IiNEOTc3MDYiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHRleHQgeD0iNzU1IiB5PSIxOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM5MjQwMEUiPuWIhuWPkemHh+i0reWxgjwvdGV4dD4KICAgIDx0ZXh0IHg9Ijc1NSIgeT0iMjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMEYxNzJBIj7lrabmoKE8L3RleHQ+CiAgICA8dGV4dCB4PSI3NTUiIHk9IjI3NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzBGMTcyQSI+5a2m5Yy6PC90ZXh0PgogICAgPHRleHQgeD0iNzU1IiB5PSIzMDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwRjE3MkEiPuWutumVvzwvdGV4dD4KICAgIDx0ZXh0IHg9Ijc1NSIgeT0iMzM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMEYxNzJBIj7mnLrmnoQ8L3RleHQ+CiAgICA8dGV4dCB4PSI3NTUiIHk9IjM4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzQ3NTU2OSI+5Yaz5a6a5aKe6ZW/6YCf5bqmPC90ZXh0PgogIDwvZz4KCiAgPGcgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTI2NCAzMDggTDI4NiAzMDgiLz4KICAgIDxwYXRoIGQ9Ik00NjYgMzA4IEw0ODggMzA4Ii8+CiAgICA8cGF0aCBkPSJNNjY4IDMwOCBMNjkwIDMwOCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjOTRBM0I4Ij4KICAgIDxwb2x5Z29uIHBvaW50cz0iMjgyLDMwMCAyOTYsMzA4IDI4MiwzMTYiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDg0LDMwMCA0OTgsMzA4IDQ4NCwzMTYiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iNjg2LDMwMCA3MDAsMzA4IDY4NiwzMTYiLz4KICA8L2c+CgogIDxyZWN0IHg9IjU2IiB5PSI1MjAiIHdpZHRoPSI3ODgiIGhlaWdodD0iNDgiIHJ4PSIxNCIgZmlsbD0iI0UyRThGMCIvPgogIDx0ZXh0IHg9Ijc0IiB5PSI1NTAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzM0MTU1Ij7moLjlv4PliKTmlq3vvJrmlZnogrIgQWdlbnQg55qE6ZW/5pyf56ue5LqJ77yM5LiN5piv4oCc6LCB5qih5Z6L5pyA5aW94oCd77yM6ICM5piv4oCc6LCB5pyA5oeC5pWZ6IKy5Zy65pmv44CB5pyA6IO96L+b5py65p6E44CB5pyA6IO95Lqk5LuY57uT5p6c4oCd44CCPC90ZXh0Pgo8L3N2Zz4=" alt="slide-9" /></div>
+        </div>
+        <aside class="slide-notes">备注：这一页是行业研究最关键的一页之一。把竞争拆成四层后，听众就更容易理解为什么一些应用公司短期能起量，但真正长期壁垒可能沉淀在平台和采购能力。</aside>
+      </section>
+
+      <section class="slide" data-index="9">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 10</span>
+        </div>
+        <div class="slide-content with-media">
+          <div class="slide-copy">
+            <h1>风险与门槛：合规能力本身就是商业能力</h1>
+            <p>教育 Agent 的风险与门槛显著高于通用 AI。学校和政府不会只采购“最聪明的模型”，而会采购“最可信、最好管、最能审计”的系统。因此，合规能力本身就是商业能力。</p>
+            <ul><li>UNESCO《AI Ethics Recommendation》适用于 194 个成员国，强调人权、包容、公正与可持续</li><li>10 项伦理原则与 11 个政策行动域，为教育场景提供了治理框架</li><li>教育落地重点：数据隐私、未成年人保护、年龄适配、人类监督、可解释与偏见治理</li><li>行业结论：合规、权限、日志、审计、评测能力会成为机构采购的门槛</li></ul>
+            <footer>门槛越高，越有利于形成平台化与机构化竞争壁垒</footer>
+          </div>
+          <div class="slide-media"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIyOCIgZmlsbD0iI0Y5RkFGQiIvPgogIDx0ZXh0IHg9IjU2IiB5PSI2MiIgZm9udC1zaXplPSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBNaWNyb3NvZnQgWWFIZWkiIGZpbGw9IiMwRjE3MkEiIGZvbnQtd2VpZ2h0PSI3MDAiPuWQiOinhOaKpOagj+ato+WcqOW9ouaIkO+8muaVmeiCsiBBZ2VudCDnmoTnm5HnrqHopoHmsYLpq5jkuo7pgJrnlKggQUk8L3RleHQ+CiAgPHRleHQgeD0iNTYiIHk9Ijk4IiBmb250LXNpemU9IjE2IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzY0NzQ4QiI+5Li76KaB5L6d5o2u77yaVU5FU0NPIEFJIEV0aGljcyBSZWNvbW1lbmRhdGlvbiDkuI4gR2VuQUkgaW4gRWR1Y2F0aW9uIEd1aWRhbmNlPC90ZXh0PgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgTWljcm9zb2Z0IFlhSGVpIj4KICAgIDxyZWN0IHg9IjYwIiB5PSIxNTAiIHdpZHRoPSIxODAiIGhlaWdodD0iMTQwIiByeD0iMjQiIGZpbGw9IiNFRkY2RkYiIHN0cm9rZT0iIzI1NjNFQiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSIxNTAiIHk9IjIwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFENEVEOCI+MTk0PC90ZXh0PgogICAgPHRleHQgeD0iMTUwIiB5PSIyNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxRTNBOEEiPuaIkOWRmOWbvemAgueUqDwvdGV4dD4KICAgIDx0ZXh0IHg9IjE1MCIgeT0iMjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNDc1NTY5Ij5VTkVTQ08gMjAyMSBBSeS8pueQhuW7uuiurjwvdGV4dD4KCiAgICA8cmVjdCB4PSIyNjAiIHk9IjE1MCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxNDAiIHJ4PSIyNCIgZmlsbD0iI0YwRkRGNCIgc3Ryb2tlPSIjMTZBMzRBIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDx0ZXh0IHg9IjM1MCIgeT0iMjA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTU4MDNEIj40PC90ZXh0PgogICAgPHRleHQgeD0iMzUwIiB5PSIyNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxNjY1MzQiPuaguOW/g+S7t+WAvDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM1MCIgeT0iMjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNDc1NTY5Ij7kurrmnYPjgIHljIXlrrnjgIHlhazmraPjgIHlj6/mjIHnu608L3RleHQ+CgogICAgPHJlY3QgeD0iNDYwIiB5PSIxNTAiIHdpZHRoPSIxODAiIGhlaWdodD0iMTQwIiByeD0iMjQiIGZpbGw9IiNGRkY3RUQiIHN0cm9rZT0iI0VBNTgwQyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8dGV4dCB4PSI1NTAiIHk9IjIwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0MyNDEwQyI+MTA8L3RleHQ+CiAgICA8dGV4dCB4PSI1NTAiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzlBMzQxMiI+5Lym55CG5Y6f5YiZPC90ZXh0PgogICAgPHRleHQgeD0iNTUwIiB5PSIyNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM0NzU1NjkiPumAj+aYjuOAgemXrui0o+OAgemakOengeOAgem6uuexu+ebkeedo+etiTwvdGV4dD4KCiAgICA8cmVjdCB4PSI2NjAiIHk9IjE1MCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxNDAiIHJ4PSIyNCIgZmlsbD0iI0ZERjJGOCIgc3Ryb2tlPSIjREIyNzc3IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDx0ZXh0IHg9Ijc1MCIgeT0iMjA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQkUxODVEIj4xMTwvdGV4dD4KICAgIDx0ZXh0IHg9Ijc1MCIgeT0iMjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjOUQxNzREIj7mlL/nrZbooYzliqjln588L3RleHQ+CiAgICA8dGV4dCB4PSI3NTAiIHk9IjI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzQ3NTU2OSI+6KaG55uW5pWZ6IKy44CB5pWw5o2u5rK755CG44CB546v5aKD562JPC90ZXh0PgogIDwvZz4KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzMzNDE1NSI+CiAgICA8dGV4dCB4PSI3OCIgeT0iMzcyIj7mlZnogrLlnLrmma/lsKTlhbbpnIDopoHlhbPms6jvvJo8L3RleHQ+CiAgICA8dGV4dCB4PSI5OCIgeT0iNDEwIj7igKIg5pWw5o2u6ZqQ56eB5LiO5pyq5oiQ5bm05Lq65L+d5oqkPC90ZXh0PgogICAgPHRleHQgeD0iOTgiIHk9IjQ0NCI+4oCiIOW5tOm+hOmAgumFjeS4juWGheWuueWuieWFqDwvdGV4dD4KICAgIDx0ZXh0IHg9Ijk4IiB5PSI0NzgiPuKAoiDkurrnsbvnm5HnnaPjgIHlj6/op6Pph4rjgIHlj6/lrqHorqE8L3RleHQ+CiAgICA8dGV4dCB4PSI5OCIgeT0iNTEyIj7igKIg5YGP6KeB44CB5YWs5bmz5oCn5LiO54mI5p2D6aOO6ZmpPC90ZXh0PgogIDwvZz4KICA8cmVjdCB4PSI0NTAiIHk9IjM1MCIgd2lkdGg9IjM4MCIgaGVpZ2h0PSIxODAiIHJ4PSIyMiIgZmlsbD0iI0VFRjJGRiIgc3Ryb2tlPSIjNjM2NkYxIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDx0ZXh0IHg9IjQ3MiIgeT0iMzkwIiBmb250LXNpemU9IjIwIiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzM3MzBBMyIgZm9udC13ZWlnaHQ9IjcwMCI+5a+55ZWG5Lia5YyW55qE55u05o6l5b2x5ZONPC90ZXh0PgogIDx0ZXh0IHg9IjQ3MiIgeT0iNDMwIiBmb250LXNpemU9IjE3IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzMzNDE1NSI+MS4g5qCh5pa56YeH6LSt5pu055yL6YeN5a6J5YWo5LiO5Y+v5o6n77yM6ICM5LiN5Y+q55yL5qih5Z6L54Kr5oqAPC90ZXh0PgogIDx0ZXh0IHg9IjQ3MiIgeT0iNDYyIiBmb250LXNpemU9IjE3IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzMzNDE1NSI+Mi4g5py65p6E57qn5p2D6ZmQ44CB5pel5b+X44CB55+l6K+G5bqT5Lya5oiQ5Li66YeH6LSt6Zeo5qebPC90ZXh0PgogIDx0ZXh0IHg9IjQ3MiIgeT0iNDk0IiBmb250LXNpemU9IjE3IiBmb250LWZhbWlseT0iQXJpYWwsIE1pY3Jvc29mdCBZYUhlaSIgZmlsbD0iIzMzNDE1NSI+My4g5ZCI6KeE6IO95Yqb5Lya5o6o5Yqo5biC5Zy65ZCR5bmz5Y+w5Z6L546p5a626ZuG5LitPC90ZXh0Pgo8L3N2Zz4=" alt="slide-10" /></div>
+        </div>
+        <aside class="slide-notes">备注：这页要把‘风险’翻译成‘商业门槛’。行业研究视角的关键不是只说风险大，而是说明哪些能力会因此变成采购门槛和护城河。</aside>
+      </section>
+
+      <section class="slide" data-index="10">
+        <div class="slide-meta">
+          <span class="slide-kicker">Slide 11</span>
+        </div>
+        <div class="slide-content">
+          <div class="slide-copy">
+            <h1>未来 12–24 个月趋势判断与建议</h1>
+            <p>未来 12–24 个月，教育 Agent 市场会从“泛聊天演示”加速走向“结果导向采购”。真正增长的，不是最会聊天的 Agent，而是最能提升学习结果、教师效率与校务服务体验的 Agent。行业节奏上，教师提效与学校服务会先成熟，平台化能力会成为标配。</p>
+            <ul><li>趋势 1：教师提效 Agent 与校务服务 Agent 更可能率先形成稳定预算</li><li>趋势 2：学习陪练赛道竞争会更拥挤，效果验证与家长信任会成为分化点</li><li>趋势 3：平台层的 RAG、审计、权限、评测、安全能力将从加分项变成必选项</li><li>建议策略：先做垂直场景 MVP → 再做机构合作 → 最后扩展平台能力</li></ul>
+            <footer>最终判断：教育 Agent 是教育软件的下一代交互层，但赢者会很少，且更偏机构化能力胜出</footer>
+          </div>
+          
+        </div>
+        <aside class="slide-notes">备注：最后一页要回到研究判断，不要只是喊口号。可以用一句话收束：教育 Agent 的价值不在于‘会聊’，而在于‘能被教育系统稳定采用并验证有效’。</aside>
+      </section>
+    <div class="bottom-bar">
+      <div id="counter">1 / 11</div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const exportMode = params.get('export');
+      if (exportMode) {
+        document.body.dataset.exportMode = exportMode;
+      }
+    })();
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    let currentIndex = 0;
+
+    function render(index) {
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentIndex));
+      if (counter) counter.textContent = (currentIndex + 1) + ' / ' + slides.length;
+      if (progressBar) progressBar.style.width = (((currentIndex + 1) / slides.length) * 100).toFixed(2) + '%';
+    }
+
+    function next() { render(currentIndex + 1); }
+    function prev() { render(currentIndex - 1); }
+
+    prevBtn?.addEventListener('click', prev);
+    nextBtn?.addEventListener('click', next);
+    fullscreenBtn?.addEventListener('click', async () => {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+        event.preventDefault();
+        next();
+      } else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+        event.preventDefault();
+        prev();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        render(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        render(slides.length - 1);
+      } else if (event.key.toLowerCase() === 'f') {
+        fullscreenBtn?.click();
+      }
+    });
+
+    render(0);
+  </script>
+</body>
+</html>

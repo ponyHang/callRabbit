@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
+  <text x="120" y="72" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="34" fill="#0F172A" font-weight="700" text-anchor="start">购车决策关键因素（用户关注度指数）</text>
+<text x="120" y="106" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="400" text-anchor="start">指数 0-100｜当前用户更关注“补能效率 + 智能化体验”</text>
+<rect x="980" y="74" width="230" height="84" rx="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" opacity="1"/>
+<text x="1095" y="110" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#2563EB" font-weight="700" text-anchor="middle">功能竞争转向体验竞争</text>
+<text x="1095" y="140" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="middle">口碑与服务成为二次转化抓手</text>
+<text x="130" y="197" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">续航/补能效率</text>
+<rect x="310" y="165" width="760" height="50" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="310" y="165" width="668.8" height="50" rx="16" fill="#2563EB" stroke="none" stroke-width="1" opacity="1"/>
+<text x="996.8" y="199" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#0F172A" font-weight="700" text-anchor="start">88</text>
+<text x="130" y="307" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">智能座舱与辅助驾驶</text>
+<rect x="310" y="275" width="760" height="50" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="310" y="275" width="577.6" height="50" rx="16" fill="#0EA5E9" stroke="none" stroke-width="1" opacity="1"/>
+<text x="905.6" y="309" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#0F172A" font-weight="700" text-anchor="start">76</text>
+<text x="130" y="417" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">购置成本/用车成本</text>
+<rect x="310" y="385" width="760" height="50" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="310" y="385" width="547.2" height="50" rx="16" fill="#10B981" stroke="none" stroke-width="1" opacity="1"/>
+<text x="875.2" y="419" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#0F172A" font-weight="700" text-anchor="start">72</text>
+<text x="130" y="527" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">空间舒适性</text>
+<rect x="310" y="495" width="760" height="50" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="310" y="495" width="486.4" height="50" rx="16" fill="#F59E0B" stroke="none" stroke-width="1" opacity="1"/>
+<text x="814.4" y="529" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#0F172A" font-weight="700" text-anchor="start">64</text>
+<text x="130" y="637" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#0F172A" font-weight="600" text-anchor="start">品牌/口碑</text>
+<rect x="310" y="605" width="760" height="50" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" opacity="1"/>
+<rect x="310" y="605" width="418.0" height="50" rx="16" fill="#94A3B8" stroke="none" stroke-width="1" opacity="1"/>
+<text x="746.0" y="639" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" fill="#0F172A" font-weight="700" text-anchor="start">55</text>
+</svg>

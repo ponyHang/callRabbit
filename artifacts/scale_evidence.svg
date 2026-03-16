@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFF"/>
+      <stop offset="100%" stop-color="#ECFEFF"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" rx="28" fill="url(#bg2)"/>
+  <text x="56" y="62" font-size="30" font-family="Arial, Microsoft YaHei" fill="#0F172A" font-weight="700">AI EdTech 已出现规模化与效果验证信号</text>
+  <text x="56" y="98" font-size="16" font-family="Arial, Microsoft YaHei" fill="#64748B">不同项目口径不同，下图用于展示 adoption / efficacy 信号，而非统一口径比较</text>
+  <line x1="230" y1="520" x2="820" y2="520" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="230" y1="140" x2="230" y2="520" stroke="#CBD5E1" stroke-width="2"/>
+  <g font-family="Arial, Microsoft YaHei" font-size="15" fill="#64748B">
+    <text x="230" y="544" text-anchor="middle">0</text>
+    <text x="378" y="544" text-anchor="middle">1M</text>
+    <text x="526" y="544" text-anchor="middle">2M</text>
+    <text x="674" y="544" text-anchor="middle">3M</text>
+    <text x="822" y="544" text-anchor="middle">4.5M</text>
+  </g>
+  <g font-family="Arial, Microsoft YaHei" font-size="18" fill="#334155">
+    <text x="56" y="196">印度 Rajasthan：AI 阅卷</text>
+    <text x="56" y="276">塞拉利昂：疫情远程教育</text>
+    <text x="56" y="356">肯尼亚：EIDU 使用儿童</text>
+    <text x="56" y="436">Khan Academy 合作校区/学校</text>
+  </g>
+  <rect x="230" y="172" width="592" height="34" rx="17" fill="url(#bar2)"/>
+  <rect x="230" y="252" width="131" height="34" rx="17" fill="url(#bar2)"/>
+  <rect x="230" y="332" width="52" height="34" rx="17" fill="url(#bar2)"/>
+  <rect x="230" y="412" width="8" height="34" rx="17" fill="url(#bar2)"/>
+  <g font-family="Arial, Microsoft YaHei" font-size="22" font-weight="700" fill="#0F172A">
+    <text x="836" y="196">4.5M</text>
+    <text x="375" y="276">1M</text>
+    <text x="296" y="356">400K</text>
+    <text x="252" y="436">500+</text>
+  </g>
+  <rect x="56" y="562" width="788" height="34" rx="12" fill="#CCFBF1"/>
+  <text x="72" y="584" font-size="17" font-family="Arial, Microsoft YaHei" fill="#115E59" font-weight="700">另一个关键效果信号：尼日利亚 Edo 项目 6 周学习增益约等效 1.5–2 年常规 schooling。</text>
+</svg>

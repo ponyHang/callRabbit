@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
+  <text x="120" y="70" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="34" fill="#0F172A" font-weight="700" text-anchor="start">全球新能源乘用车销量趋势（2020-2025E）</text>
+<text x="120" y="105" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="400" text-anchor="start">单位：百万辆｜公开资料整理与趋势估算</text>
+<rect x="980" y="70" width="240" height="88" rx="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" opacity="1"/>
+<text x="1100" y="110" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" fill="#2563EB" font-weight="700" text-anchor="middle">2020-2025E CAGR ≈ 46%</text>
+<text x="1100" y="140" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="middle">增长仍由中国市场与补能改善驱动</text>
+<line x1="120" y1="700.0" x2="1200" y2="700.0" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="102" y="707.0" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="end">0</text>
+<line x1="120" y1="568.1818181818182" x2="1200" y2="568.1818181818182" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="102" y="575.1818181818182" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="end">5</text>
+<line x1="120" y1="436.3636363636364" x2="1200" y2="436.3636363636364" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="102" y="443.3636363636364" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="end">10</text>
+<line x1="120" y1="304.54545454545456" x2="1200" y2="304.54545454545456" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="102" y="311.54545454545456" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="end">15</text>
+<line x1="120" y1="172.72727272727275" x2="1200" y2="172.72727272727275" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="102" y="179.72727272727275" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#64748B" font-weight="400" text-anchor="end">20</text>
+<text x="120.0" y="744" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="500" text-anchor="middle">2020</text>
+<text x="336.0" y="744" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="500" text-anchor="middle">2021</text>
+<text x="552.0" y="744" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="500" text-anchor="middle">2022</text>
+<text x="768.0" y="744" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="500" text-anchor="middle">2023</text>
+<text x="984.0" y="744" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="500" text-anchor="middle">2024</text>
+<text x="1200.0" y="744" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#64748B" font-weight="500" text-anchor="middle">2025E</text>
+<polygon points="120.0,700 120.0,618.2727272727273 336.0,526.0 552.0,428.45454545454544 768.0,330.90909090909093 984.0,246.54545454545456 1200.0,159.5454545454545 1200.0,700" fill="#2563EB" opacity="0.12"/>
+<polyline points="120.0,618.2727272727273 336.0,526.0 552.0,428.45454545454544 768.0,330.90909090909093 984.0,246.54545454545456 1200.0,159.5454545454545" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="120.0" cy="618.2727272727273" r="9" fill="#2563EB" stroke="white" stroke-width="4"/>
+<text x="120.0" y="598.2727272727273" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">3.1</text>
+<circle cx="336.0" cy="526.0" r="9" fill="#2563EB" stroke="white" stroke-width="4"/>
+<text x="336.0" y="506.0" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">6.6</text>
+<circle cx="552.0" cy="428.45454545454544" r="9" fill="#2563EB" stroke="white" stroke-width="4"/>
+<text x="552.0" y="408.45454545454544" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">10.3</text>
+<circle cx="768.0" cy="330.90909090909093" r="9" fill="#2563EB" stroke="white" stroke-width="4"/>
+<text x="768.0" y="310.90909090909093" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">14.0</text>
+<circle cx="984.0" cy="246.54545454545456" r="9" fill="#2563EB" stroke="white" stroke-width="4"/>
+<text x="984.0" y="226.54545454545456" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">17.2</text>
+<circle cx="1200.0" cy="159.5454545454545" r="9" fill="#2563EB" stroke="white" stroke-width="4"/>
+<text x="1200.0" y="139.5454545454545" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#0F172A" font-weight="700" text-anchor="middle">20.5</text>
+<line x1="120" y1="700" x2="1200" y2="700" stroke="#CBD5E1" stroke-width="3"/>
+<line x1="120" y1="120" x2="120" y2="700" stroke="#CBD5E1" stroke-width="3"/>
+</svg>
