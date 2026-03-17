@@ -11,3 +11,5 @@ dist-package-check*/
 .DS_Store
 Thumbs.db
 *.log
+*.claude
+*.vscode

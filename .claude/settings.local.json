@@ -13,7 +13,10 @@
       "Bash(node:*)",
       "Bash(pnpm add:*)",
       "Bash(npm run:*)",
-      "Bash(rm:*)"
+      "Bash(rm:*)",
+      "Bash(pnpm install:*)",
+      "Bash(npm install:*)",
+      "Bash(npx:*)"
     ]
   }
 }
