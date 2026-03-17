@@ -1,4 +1,4 @@
-﻿<div align="center">
+[﻿<div align="center">
 
 <img src="resources/assets/GoRabbitLogo.png" width="96" alt="CallRabbit Logo" />
 
@@ -111,7 +111,7 @@ CallRabbit 是一款本地优先的 AI Agent 桌面应用。当前版本已经�
 ### 1. 获取项目
 
 ```bash
-git clone https://gitee.com/lightning-park/go-rabbit.git
+git clone https://github.com/ponyHang/callRabbit.git
 cd go-rabbit
 ```
 
@@ -241,4 +241,4 @@ CallRabbit 按"现状"提供，**不提供任何形式的明示或暗示担保**
 
 ## 开源协议
 
-CallRabbit 基于 **MIT** 协议开源。
+CallRabbit 基于 **MIT** 协议开源。](https://github.com/ponyHang/callRabbit/releases/tag/v1.0.0-usual-beta)
